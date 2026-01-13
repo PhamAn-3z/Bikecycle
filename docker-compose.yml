@@ -1,0 +1,26 @@
+# File này có nghĩa: Docker sẽ chạy 3 database, không cần cài DB thủ công!
+# CHẠY DATABASE --> docker compose up -d
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: bike_postgres
+    environment:
+      POSTGRES_USER: bike
+      POSTGRES_PASSWORD: bike
+      POSTGRES_DB: bikedb
+    ports:
+      - "5432:5432"
+
+  mongo:
+    image: mongo:6
+    container_name: bike_mongo
+    ports:
+      - "27017:27017"
+
+  redis:
+    image: redis:7
+    container_name: bike_redis
+    ports:
+      - "6379:6379"

@@ -1,0 +1,63 @@
+-git
+git init
+
+-Tạo DB
+npm init -y
+npm install express pg mongoose redis
+
+-Chạy backend
+node src/index.js
+
+-Thêm 1 xe vào MongoDB
+docker exec -it bike_mongo mongosh -> Vào mongosh (terminal của mongo)
+
+use bike -> Database đang dùng tên là bike
+
+-Insert 1 xe “chi tiết”
+db.bikes.insertOne({
+  title: "Giant Escape 2 2022",
+  brand: "Giant",
+  bike_type: "Touring",           // Road | MTB | Gravel | Touring
+  frame_size: "M",                // S | M | L hoặc số cm
+  price: 8500000,
+  condition_percent: 85,          // 0 - 100
+  status: "AVAILABLE",            // AVAILABLE | SOLD | HIDDEN
+  location: {
+    city: "Ho Chi Minh",
+    district: "Thu Duc"
+  },
+  usage_history: {
+    years_used: 1,
+    km_estimated: 1500,
+    accidents: "No",
+    last_service: "2025-11-20"
+  },
+  specs: {
+    frame_material: "Aluminum",
+    groupset: "Shimano Altus",
+    brake: "Mechanical Disc",
+    wheel_size: "700c"
+  },
+  media: {
+    images: [
+      "https://example.com/img1.jpg",
+      "https://example.com/img2.jpg"
+    ],
+    video: "https://example.com/video.mp4"
+  },
+  seller_id: 1,
+  created_at: new Date(),
+  updated_at: new Date()
+})
+
+-Kiểm tra lại dữ liệu
+db.bikes.find().pretty()
+
+-Lọc chỉ xe đang bán
+db.bikes.find({ status: "AVAILABLE" }).pretty()
+
+-Nếu bạn muốn insert đúng theo model hiện tại
+db.bikes.insertOne({ title: "Trek Domane AL 2", price: 12000000, status: "AVAILABLE" })
+
+-Thoát khỏi mongosh
+exit
